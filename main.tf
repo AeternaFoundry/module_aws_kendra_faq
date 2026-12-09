@@ -15,5 +15,13 @@ resource "aws_kendra_faq" "kendra_faqs" {
     bucket = each.value.s3_path.bucket
     key    = each.value.s3_path.key
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+    }
+  }
 }
 
